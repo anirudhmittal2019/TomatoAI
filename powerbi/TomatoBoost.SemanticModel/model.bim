@@ -1,0 +1,687 @@
+{
+ "compatibilityLevel": 1567,
+ "model": {
+  "culture": "en-US",
+  "defaultPowerBIDataSourceVersion": "powerBI_V3",
+  "tables": [
+   {
+    "name": "mart_daily",
+    "columns": [
+     {
+      "name": "restaurant_id",
+      "dataType": "string",
+      "sourceColumn": "restaurant_id",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "date",
+      "dataType": "dateTime",
+      "sourceColumn": "date",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "attempts",
+      "dataType": "double",
+      "sourceColumn": "attempts",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "orders",
+      "dataType": "double",
+      "sourceColumn": "orders",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "gmv",
+      "dataType": "double",
+      "sourceColumn": "gmv",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "payment_failed",
+      "dataType": "double",
+      "sourceColumn": "payment_failed",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "cancelled",
+      "dataType": "double",
+      "sourceColumn": "cancelled",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "clicks",
+      "dataType": "double",
+      "sourceColumn": "clicks",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "spend",
+      "dataType": "double",
+      "sourceColumn": "spend",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "impressions",
+      "dataType": "double",
+      "sourceColumn": "impressions",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "attributed_orders",
+      "dataType": "double",
+      "sourceColumn": "attributed_orders",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "attributed_gmv",
+      "dataType": "double",
+      "sourceColumn": "attributed_gmv",
+      "summarizeBy": "none"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "mart_daily",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "  S = Csv.Document(File.Contents(DataFolder & \"\\mart_daily.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+        "  H = Table.PromoteHeaders(S),",
+        "  N = Table.ReplaceValue(H, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(H)),",
+        "  T = Table.TransformColumnTypes(N, {{\"restaurant_id\", type text}, {\"date\", type date}, {\"attempts\", type number}, {\"orders\", type number}, {\"gmv\", type number}, {\"payment_failed\", type number}, {\"cancelled\", type number}, {\"clicks\", type number}, {\"spend\", type number}, {\"impressions\", type number}, {\"attributed_orders\", type number}, {\"attributed_gmv\", type number}}, \"en-US\")",
+        "in T"
+       ]
+      }
+     }
+    ],
+    "measures": [
+     {
+      "name": "GMV",
+      "expression": "SUM(mart_daily[gmv])",
+      "formatString": "#,0"
+     },
+     {
+      "name": "Ad spend",
+      "expression": "SUM(mart_daily[spend])",
+      "formatString": "#,0"
+     },
+     {
+      "name": "CTR",
+      "expression": "DIVIDE(SUM(mart_daily[clicks]),SUM(mart_daily[impressions]))",
+      "formatString": "0.00%"
+     },
+     {
+      "name": "Conversion rate",
+      "expression": "DIVIDE(SUM(mart_daily[attributed_orders]),SUM(mart_daily[clicks]))",
+      "formatString": "0.00%"
+     },
+     {
+      "name": "Attributed ROAS",
+      "expression": "DIVIDE(SUM(mart_daily[attributed_gmv]),[Ad spend])",
+      "formatString": "#,0.00"
+     },
+     {
+      "name": "Incremental ROAS",
+      "expression": "CALCULATE(MAX(incrementality[value]),incrementality[measure]=\"Incremental (DiD)\")",
+      "formatString": "#,0.00"
+     },
+     {
+      "name": "AOV",
+      "expression": "DIVIDE([GMV],SUM(mart_daily[orders]))",
+      "formatString": "#,0"
+     }
+    ]
+   },
+   {
+    "name": "dim_restaurant",
+    "columns": [
+     {
+      "name": "restaurant_id",
+      "dataType": "string",
+      "sourceColumn": "restaurant_id",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "name",
+      "dataType": "string",
+      "sourceColumn": "name",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "city",
+      "dataType": "string",
+      "sourceColumn": "city",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "cuisine",
+      "dataType": "string",
+      "sourceColumn": "cuisine",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "rating",
+      "dataType": "double",
+      "sourceColumn": "rating",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "avg_item_price",
+      "dataType": "int64",
+      "sourceColumn": "avg_item_price",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "onboarded_at",
+      "dataType": "dateTime",
+      "sourceColumn": "onboarded_at",
+      "summarizeBy": "none"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "dim_restaurant",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "  S = Csv.Document(File.Contents(DataFolder & \"\\dim_restaurant.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+        "  H = Table.PromoteHeaders(S),",
+        "  N = Table.ReplaceValue(H, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(H)),",
+        "  T = Table.TransformColumnTypes(N, {{\"restaurant_id\", type text}, {\"name\", type text}, {\"city\", type text}, {\"cuisine\", type text}, {\"rating\", type number}, {\"avg_item_price\", Int64.Type}, {\"onboarded_at\", type date}}, \"en-US\")",
+        "in T"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "dim_date",
+    "columns": [
+     {
+      "name": "date",
+      "dataType": "dateTime",
+      "sourceColumn": "date",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "week_no",
+      "dataType": "int64",
+      "sourceColumn": "week_no",
+      "summarizeBy": "none"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "dim_date",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "  S = Csv.Document(File.Contents(DataFolder & \"\\dim_date.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+        "  H = Table.PromoteHeaders(S),",
+        "  N = Table.ReplaceValue(H, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(H)),",
+        "  T = Table.TransformColumnTypes(N, {{\"date\", type date}, {\"week_no\", Int64.Type}}, \"en-US\")",
+        "in T"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "mart_week_segment",
+    "columns": [
+     {
+      "name": "city",
+      "dataType": "string",
+      "sourceColumn": "city",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "week_no",
+      "dataType": "int64",
+      "sourceColumn": "week_no",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "platform",
+      "dataType": "string",
+      "sourceColumn": "platform",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "app_version",
+      "dataType": "string",
+      "sourceColumn": "app_version",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "payment_method",
+      "dataType": "string",
+      "sourceColumn": "payment_method",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "status",
+      "dataType": "string",
+      "sourceColumn": "status",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "orders",
+      "dataType": "int64",
+      "sourceColumn": "orders",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "value",
+      "dataType": "double",
+      "sourceColumn": "value",
+      "summarizeBy": "none"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "mart_week_segment",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "  S = Csv.Document(File.Contents(DataFolder & \"\\mart_week_segment.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+        "  H = Table.PromoteHeaders(S),",
+        "  N = Table.ReplaceValue(H, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(H)),",
+        "  T = Table.TransformColumnTypes(N, {{\"city\", type text}, {\"week_no\", Int64.Type}, {\"platform\", type text}, {\"app_version\", type text}, {\"payment_method\", type text}, {\"status\", type text}, {\"orders\", Int64.Type}, {\"value\", type number}}, \"en-US\")",
+        "in T"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "mart_sessions",
+    "columns": [
+     {
+      "name": "city",
+      "dataType": "string",
+      "sourceColumn": "city",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "date",
+      "dataType": "dateTime",
+      "sourceColumn": "date",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "week_no",
+      "dataType": "int64",
+      "sourceColumn": "week_no",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "platform",
+      "dataType": "string",
+      "sourceColumn": "platform",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "app_version",
+      "dataType": "string",
+      "sourceColumn": "app_version",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "sessions",
+      "dataType": "int64",
+      "sourceColumn": "sessions",
+      "summarizeBy": "none"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "mart_sessions",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "  S = Csv.Document(File.Contents(DataFolder & \"\\mart_sessions.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+        "  H = Table.PromoteHeaders(S),",
+        "  N = Table.ReplaceValue(H, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(H)),",
+        "  T = Table.TransformColumnTypes(N, {{\"city\", type text}, {\"date\", type date}, {\"week_no\", Int64.Type}, {\"platform\", type text}, {\"app_version\", type text}, {\"sessions\", Int64.Type}}, \"en-US\")",
+        "in T"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "city_week",
+    "columns": [
+     {
+      "name": "city",
+      "dataType": "string",
+      "sourceColumn": "city",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "week_no",
+      "dataType": "int64",
+      "sourceColumn": "week_no",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "gmv",
+      "dataType": "double",
+      "sourceColumn": "gmv",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "expected",
+      "dataType": "double",
+      "sourceColumn": "expected",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "z",
+      "dataType": "double",
+      "sourceColumn": "z",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "anomaly",
+      "dataType": "boolean",
+      "sourceColumn": "anomaly",
+      "summarizeBy": "none"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "city_week",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "  S = Csv.Document(File.Contents(DataFolder & \"\\city_week.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+        "  H = Table.PromoteHeaders(S),",
+        "  N = Table.ReplaceValue(H, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(H)),",
+        "  T = Table.TransformColumnTypes(N, {{\"city\", type text}, {\"week_no\", Int64.Type}, {\"gmv\", type number}, {\"expected\", type number}, {\"z\", type number}, {\"anomaly\", type logical}}, \"en-US\")",
+        "in T"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "incrementality",
+    "columns": [
+     {
+      "name": "measure",
+      "dataType": "string",
+      "sourceColumn": "measure",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "value",
+      "dataType": "double",
+      "sourceColumn": "value",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "lo",
+      "dataType": "double",
+      "sourceColumn": "lo",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "hi",
+      "dataType": "double",
+      "sourceColumn": "hi",
+      "summarizeBy": "none"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "incrementality",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "  S = Csv.Document(File.Contents(DataFolder & \"\\incrementality.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+        "  H = Table.PromoteHeaders(S),",
+        "  N = Table.ReplaceValue(H, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(H)),",
+        "  T = Table.TransformColumnTypes(N, {{\"measure\", type text}, {\"value\", type number}, {\"lo\", type number}, {\"hi\", type number}}, \"en-US\")",
+        "in T"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "segment_incrementality",
+    "columns": [
+     {
+      "name": "dimension",
+      "dataType": "string",
+      "sourceColumn": "dimension",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "segment",
+      "dataType": "string",
+      "sourceColumn": "segment",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "iroas",
+      "dataType": "double",
+      "sourceColumn": "iroas",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "lo",
+      "dataType": "double",
+      "sourceColumn": "lo",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "hi",
+      "dataType": "double",
+      "sourceColumn": "hi",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "naive",
+      "dataType": "double",
+      "sourceColumn": "naive",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "inc_orders",
+      "dataType": "double",
+      "sourceColumn": "inc_orders",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "inc_orders_lo",
+      "dataType": "double",
+      "sourceColumn": "inc_orders_lo",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "inc_orders_hi",
+      "dataType": "double",
+      "sourceColumn": "inc_orders_hi",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "inc_gmv",
+      "dataType": "double",
+      "sourceColumn": "inc_gmv",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "spend",
+      "dataType": "double",
+      "sourceColumn": "spend",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "lift_pct",
+      "dataType": "double",
+      "sourceColumn": "lift_pct",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "p",
+      "dataType": "double",
+      "sourceColumn": "p",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "restaurants",
+      "dataType": "int64",
+      "sourceColumn": "restaurants",
+      "summarizeBy": "none"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "segment_incrementality",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "  S = Csv.Document(File.Contents(DataFolder & \"\\segment_incrementality.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+        "  H = Table.PromoteHeaders(S),",
+        "  N = Table.ReplaceValue(H, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(H)),",
+        "  T = Table.TransformColumnTypes(N, {{\"dimension\", type text}, {\"segment\", type text}, {\"iroas\", type number}, {\"lo\", type number}, {\"hi\", type number}, {\"naive\", type number}, {\"inc_orders\", type number}, {\"inc_orders_lo\", type number}, {\"inc_orders_hi\", type number}, {\"inc_gmv\", type number}, {\"spend\", type number}, {\"lift_pct\", type number}, {\"p\", type number}, {\"restaurants\", Int64.Type}}, \"en-US\")",
+        "in T"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "event_study",
+    "columns": [
+     {
+      "name": "week",
+      "dataType": "int64",
+      "sourceColumn": "week",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "effect",
+      "dataType": "double",
+      "sourceColumn": "effect",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "ci",
+      "dataType": "double",
+      "sourceColumn": "ci",
+      "summarizeBy": "none"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "event_study",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "  S = Csv.Document(File.Contents(DataFolder & \"\\event_study.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+        "  H = Table.PromoteHeaders(S),",
+        "  N = Table.ReplaceValue(H, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(H)),",
+        "  T = Table.TransformColumnTypes(N, {{\"week\", Int64.Type}, {\"effect\", type number}, {\"ci\", type number}}, \"en-US\")",
+        "in T"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "forecast",
+    "columns": [
+     {
+      "name": "week",
+      "dataType": "int64",
+      "sourceColumn": "week",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "forecast",
+      "dataType": "double",
+      "sourceColumn": "forecast",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "lo80",
+      "dataType": "double",
+      "sourceColumn": "lo80",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "hi80",
+      "dataType": "double",
+      "sourceColumn": "hi80",
+      "summarizeBy": "none"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "forecast",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "  S = Csv.Document(File.Contents(DataFolder & \"\\forecast.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+        "  H = Table.PromoteHeaders(S),",
+        "  N = Table.ReplaceValue(H, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(H)),",
+        "  T = Table.TransformColumnTypes(N, {{\"week\", Int64.Type}, {\"forecast\", type number}, {\"lo80\", type number}, {\"hi80\", type number}}, \"en-US\")",
+        "in T"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "name": "410c3a10-84e2-47bc-994c-77df6b37561b",
+    "fromTable": "mart_daily",
+    "fromColumn": "restaurant_id",
+    "toTable": "dim_restaurant",
+    "toColumn": "restaurant_id"
+   },
+   {
+    "name": "58130d7e-0113-441b-8460-b8ee896d897c",
+    "fromTable": "mart_daily",
+    "fromColumn": "date",
+    "toTable": "dim_date",
+    "toColumn": "date"
+   }
+  ],
+  "expressions": [
+   {
+    "name": "DataFolder",
+    "kind": "m",
+    "expression": [
+     "\"C:\\\\TomatoBoost\\\\data\\\\marts\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+    ]
+   }
+  ]
+ }
+}

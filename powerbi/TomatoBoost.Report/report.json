@@ -1,0 +1,172 @@
+{
+ "config": "{\"version\": \"5.43\"}",
+ "layoutOptimization": 0,
+ "sections": [
+  {
+   "name": "s0",
+   "displayName": "Ads team",
+   "displayOption": 1,
+   "width": 1280,
+   "height": 720,
+   "config": "{}",
+   "filters": "[]",
+   "visualContainers": [
+    {
+     "x": 10,
+     "y": 10,
+     "z": 0,
+     "width": 200,
+     "height": 110,
+     "filters": "[]",
+     "config": "{\"name\": \"v0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 10, \"width\": 200, \"height\": 110, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_daily.GMV\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"mart_daily\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"GMV\"}, \"Name\": \"mart_daily.GMV\"}]}}}"
+    },
+    {
+     "x": 220,
+     "y": 10,
+     "z": 1,
+     "width": 200,
+     "height": 110,
+     "filters": "[]",
+     "config": "{\"name\": \"v1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 220, \"y\": 10, \"width\": 200, \"height\": 110, \"z\": 1}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_daily.Ad spend\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"mart_daily\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Ad spend\"}, \"Name\": \"mart_daily.Ad spend\"}]}}}"
+    },
+    {
+     "x": 430,
+     "y": 10,
+     "z": 2,
+     "width": 200,
+     "height": 110,
+     "filters": "[]",
+     "config": "{\"name\": \"v2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 430, \"y\": 10, \"width\": 200, \"height\": 110, \"z\": 2}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_daily.CTR\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"mart_daily\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"CTR\"}, \"Name\": \"mart_daily.CTR\"}]}}}"
+    },
+    {
+     "x": 640,
+     "y": 10,
+     "z": 3,
+     "width": 200,
+     "height": 110,
+     "filters": "[]",
+     "config": "{\"name\": \"v3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 10, \"width\": 200, \"height\": 110, \"z\": 3}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_daily.Conversion rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"mart_daily\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Conversion rate\"}, \"Name\": \"mart_daily.Conversion rate\"}]}}}"
+    },
+    {
+     "x": 850,
+     "y": 10,
+     "z": 4,
+     "width": 200,
+     "height": 110,
+     "filters": "[]",
+     "config": "{\"name\": \"v4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 850, \"y\": 10, \"width\": 200, \"height\": 110, \"z\": 4}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_daily.Attributed ROAS\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"mart_daily\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Attributed ROAS\"}, \"Name\": \"mart_daily.Attributed ROAS\"}]}}}"
+    },
+    {
+     "x": 1060,
+     "y": 10,
+     "z": 5,
+     "width": 200,
+     "height": 110,
+     "filters": "[]",
+     "config": "{\"name\": \"v5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1060, \"y\": 10, \"width\": 200, \"height\": 110, \"z\": 5}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_daily.Incremental ROAS\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"mart_daily\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Incremental ROAS\"}, \"Name\": \"mart_daily.Incremental ROAS\"}]}}}"
+    },
+    {
+     "x": 10,
+     "y": 130,
+     "z": 10,
+     "width": 630,
+     "height": 280,
+     "filters": "[]",
+     "config": "{\"name\": \"v10\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 130, \"width\": 630, \"height\": 280, \"z\": 10}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"city_week.week_no\"}], \"Series\": [{\"queryRef\": \"city_week.city\"}], \"Y\": [{\"queryRef\": \"city_week.gmv\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"city_week\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"week_no\"}, \"Name\": \"city_week.week_no\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"city\"}, \"Name\": \"city_week.city\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"gmv\"}}, \"Function\": 0}, \"Name\": \"city_week.gmv\"}]}}}"
+    },
+    {
+     "x": 650,
+     "y": 130,
+     "z": 11,
+     "width": 620,
+     "height": 280,
+     "filters": "[]",
+     "config": "{\"name\": \"v11\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 130, \"width\": 620, \"height\": 280, \"z\": 11}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_restaurant.city\"}], \"Y\": [{\"queryRef\": \"mart_daily.CTR\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_restaurant\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"mart_daily\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"city\"}, \"Name\": \"dim_restaurant.city\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"CTR\"}, \"Name\": \"mart_daily.CTR\"}]}}}"
+    },
+    {
+     "x": 10,
+     "y": 420,
+     "z": 12,
+     "width": 630,
+     "height": 290,
+     "filters": "[]",
+     "config": "{\"name\": \"v12\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 420, \"width\": 630, \"height\": 290, \"z\": 12}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"segment_incrementality.dimension\"}, {\"queryRef\": \"segment_incrementality.segment\"}, {\"queryRef\": \"segment_incrementality.naive\"}, {\"queryRef\": \"segment_incrementality.iroas\"}, {\"queryRef\": \"segment_incrementality.lo\"}, {\"queryRef\": \"segment_incrementality.hi\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"segment_incrementality\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"dimension\"}, \"Name\": \"segment_incrementality.dimension\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"segment\"}, \"Name\": \"segment_incrementality.segment\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"naive\"}, \"Name\": \"segment_incrementality.naive\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"iroas\"}, \"Name\": \"segment_incrementality.iroas\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"lo\"}, \"Name\": \"segment_incrementality.lo\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"hi\"}, \"Name\": \"segment_incrementality.hi\"}]}}}"
+    },
+    {
+     "x": 650,
+     "y": 420,
+     "z": 13,
+     "width": 620,
+     "height": 290,
+     "filters": "[]",
+     "config": "{\"name\": \"v13\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 420, \"width\": 620, \"height\": 290, \"z\": 13}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"event_study.week\"}], \"Y\": [{\"queryRef\": \"event_study.effect\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"event_study\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"week\"}, \"Name\": \"event_study.week\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"effect\"}}, \"Function\": 0}, \"Name\": \"event_study.effect\"}]}}}"
+    }
+   ]
+  },
+  {
+   "name": "s1",
+   "displayName": "Restaurant view",
+   "displayOption": 1,
+   "width": 1280,
+   "height": 720,
+   "config": "{}",
+   "filters": "[]",
+   "visualContainers": [
+    {
+     "x": 10,
+     "y": 10,
+     "z": 20,
+     "width": 300,
+     "height": 700,
+     "filters": "[]",
+     "config": "{\"name\": \"v20\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 10, \"width\": 300, \"height\": 700, \"z\": 20}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_restaurant.name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_restaurant\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"name\"}, \"Name\": \"dim_restaurant.name\"}]}}}"
+    },
+    {
+     "x": 320,
+     "y": 10,
+     "z": 21,
+     "width": 230,
+     "height": 110,
+     "filters": "[]",
+     "config": "{\"name\": \"v21\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 320, \"y\": 10, \"width\": 230, \"height\": 110, \"z\": 21}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_daily.GMV\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"mart_daily\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"GMV\"}, \"Name\": \"mart_daily.GMV\"}]}}}"
+    },
+    {
+     "x": 560,
+     "y": 10,
+     "z": 22,
+     "width": 230,
+     "height": 110,
+     "filters": "[]",
+     "config": "{\"name\": \"v22\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 560, \"y\": 10, \"width\": 230, \"height\": 110, \"z\": 22}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_daily.Ad spend\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"mart_daily\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Ad spend\"}, \"Name\": \"mart_daily.Ad spend\"}]}}}"
+    },
+    {
+     "x": 800,
+     "y": 10,
+     "z": 23,
+     "width": 230,
+     "height": 110,
+     "filters": "[]",
+     "config": "{\"name\": \"v23\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 10, \"width\": 230, \"height\": 110, \"z\": 23}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_daily.Attributed ROAS\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"mart_daily\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Attributed ROAS\"}, \"Name\": \"mart_daily.Attributed ROAS\"}]}}}"
+    },
+    {
+     "x": 1040,
+     "y": 10,
+     "z": 24,
+     "width": 230,
+     "height": 110,
+     "filters": "[]",
+     "config": "{\"name\": \"v24\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1040, \"y\": 10, \"width\": 230, \"height\": 110, \"z\": 24}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_daily.AOV\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"mart_daily\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"AOV\"}, \"Name\": \"mart_daily.AOV\"}]}}}"
+    },
+    {
+     "x": 320,
+     "y": 130,
+     "z": 30,
+     "width": 950,
+     "height": 580,
+     "filters": "[]",
+     "config": "{\"name\": \"v30\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 320, \"y\": 130, \"width\": 950, \"height\": 580, \"z\": 30}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.week_no\"}], \"Y\": [{\"queryRef\": \"mart_daily.GMV\"}, {\"queryRef\": \"mart_daily.Ad spend\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"mart_daily\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"week_no\"}, \"Name\": \"dim_date.week_no\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"GMV\"}, \"Name\": \"mart_daily.GMV\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Ad spend\"}, \"Name\": \"mart_daily.Ad spend\"}]}}}"
+    }
+   ]
+  }
+ ]
+}

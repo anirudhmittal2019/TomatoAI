@@ -1,0 +1,396 @@
+{
+ "main": {
+  "iroas": 0.4018160761066464,
+  "lo": -0.11328417732749801,
+  "hi": 0.9169163295407907,
+  "naive": 2.9870330001818566,
+  "inc_orders": 1813.3361344537818,
+  "inc_orders_lo": 580.9898568875076,
+  "inc_orders_hi": 3045.682412020056,
+  "inc_gmv": 765842.487394958,
+  "spend": 1905952.83,
+  "lift_pct": 3.3348619986514016,
+  "p": 0.15079365079365079,
+  "restaurants": 173
+ },
+ "log_lift": {
+  "est": 0.03129432822471327,
+  "lo": -0.0035575948285005293,
+  "hi": 0.06614625127792707,
+  "p": 0.0873015873015873,
+  "n_treated": 173,
+  "n_control": 238,
+  "base": 9.508252296713762
+ },
+ "non_adopters": {
+  "est": 105.28570127053827,
+  "lo": -194.26352075463257,
+  "hi": 404.8349232957091,
+  "p": 0.4444444444444444,
+  "n_treated": 307,
+  "n_control": 362,
+  "base": 14663.827768729641
+ },
+ "city_total_weekly_gmv_per_restaurant": {
+  "est": 240.19473958333327,
+  "lo": -155.86050981170365,
+  "hi": 636.2499889783702,
+  "p": 0.25396825396825395,
+  "n_treated": 480,
+  "n_control": 600,
+  "base": 15359.141666666666
+ },
+ "placebo": {
+  "est": 263.30999538543745,
+  "lo": -565.8264353300385,
+  "hi": 1092.4464261009134,
+  "p": 0.4523809523809524,
+  "n_treated": 173,
+  "n_control": 238,
+  "base": 16347.281791907515
+ },
+ "segments": [
+  {
+   "dimension": "cuisine",
+   "segment": "Biryani",
+   "iroas": 0.75,
+   "lo": -0.52,
+   "hi": 2.02,
+   "naive": 3.24,
+   "restaurants": 23
+  },
+  {
+   "dimension": "cuisine",
+   "segment": "Chinese",
+   "iroas": 0.81,
+   "lo": -0.27,
+   "hi": 1.89,
+   "naive": 3.66,
+   "restaurants": 19
+  },
+  {
+   "dimension": "cuisine",
+   "segment": "Desserts",
+   "iroas": 0.51,
+   "lo": -0.28,
+   "hi": 1.31,
+   "naive": 2.01,
+   "restaurants": 21
+  },
+  {
+   "dimension": "cuisine",
+   "segment": "Healthy",
+   "iroas": 0.88,
+   "lo": -0.37,
+   "hi": 2.13,
+   "naive": 3.92,
+   "restaurants": 23
+  },
+  {
+   "dimension": "cuisine",
+   "segment": "North Indian",
+   "iroas": 0.3,
+   "lo": -0.64,
+   "hi": 1.23,
+   "naive": 2.93,
+   "restaurants": 23
+  },
+  {
+   "dimension": "cuisine",
+   "segment": "Pizza",
+   "iroas": -0.01,
+   "lo": -1.89,
+   "hi": 1.86,
+   "naive": 4.15,
+   "restaurants": 20
+  },
+  {
+   "dimension": "cuisine",
+   "segment": "South Indian",
+   "iroas": 0.23,
+   "lo": -0.87,
+   "hi": 1.34,
+   "naive": 2.43,
+   "restaurants": 20
+  },
+  {
+   "dimension": "cuisine",
+   "segment": "Street Food",
+   "iroas": -0.05,
+   "lo": -0.54,
+   "hi": 0.45,
+   "naive": 1.74,
+   "restaurants": 24
+  },
+  {
+   "dimension": "rating_band",
+   "segment": "3.7-4.2",
+   "iroas": 0.57,
+   "lo": 0.18,
+   "hi": 0.95,
+   "naive": 2.71,
+   "restaurants": 91
+  },
+  {
+   "dimension": "rating_band",
+   "segment": "4.3+",
+   "iroas": 0.21,
+   "lo": -0.61,
+   "hi": 1.03,
+   "naive": 3.36,
+   "restaurants": 77
+  },
+  {
+   "dimension": "budget",
+   "segment": "low budget",
+   "iroas": 0.22,
+   "lo": -0.24,
+   "hi": 0.69,
+   "naive": 2.86,
+   "restaurants": 89
+  },
+  {
+   "dimension": "budget",
+   "segment": "mid budget",
+   "iroas": 0.88,
+   "lo": -0.21,
+   "hi": 1.96,
+   "naive": 3.18,
+   "restaurants": 34
+  },
+  {
+   "dimension": "budget",
+   "segment": "high budget",
+   "iroas": 0.45,
+   "lo": -0.56,
+   "hi": 1.47,
+   "naive": 3.09,
+   "restaurants": 50
+  },
+  {
+   "dimension": "size",
+   "segment": "small",
+   "iroas": 0.33,
+   "lo": 0.04,
+   "hi": 0.62,
+   "naive": 1.37,
+   "restaurants": 53
+  },
+  {
+   "dimension": "size",
+   "segment": "medium",
+   "iroas": 0.25,
+   "lo": -0.62,
+   "hi": 1.13,
+   "naive": 2.43,
+   "restaurants": 66
+  },
+  {
+   "dimension": "size",
+   "segment": "large",
+   "iroas": 0.67,
+   "lo": -0.38,
+   "hi": 1.71,
+   "naive": 5.18,
+   "restaurants": 54
+  }
+ ],
+ "week21": {
+  "base": {
+   "gmv": 1863158.75,
+   "sessions": 19461.25,
+   "attempts_per_session": 0.1789324940587064,
+   "success_rate": 0.9438581376983273,
+   "aov": 566.8696280520271
+  },
+  "week": {
+   "gmv": 1498844.0,
+   "sessions": 19382.0,
+   "attempts_per_session": 0.17980600557218038,
+   "success_rate": 0.775896700143472,
+   "aov": 554.3062130177515
+  },
+  "gap": -364314.75,
+  "share": {
+   "sessions": 0.01875413431261999,
+   "attempts_per_session": -0.022382274260077224,
+   "success_rate": 0.900621584917957,
+   "aov": 0.1030065550294998
+  }
+ },
+ "segments_wk21": [
+  {
+   "platform": "android",
+   "new_app": true,
+   "upi": true,
+   "n": 1200,
+   "fail": 0.5091666666666667
+  },
+  {
+   "platform": "android",
+   "new_app": true,
+   "upi": false,
+   "n": 547,
+   "fail": 0.02376599634369287
+  },
+  {
+   "platform": "ios",
+   "new_app": false,
+   "upi": true,
+   "n": 696,
+   "fail": 0.017241379310344827
+  },
+  {
+   "platform": "ios",
+   "new_app": false,
+   "upi": false,
+   "n": 315,
+   "fail": 0.015873015873015872
+  },
+  {
+   "platform": "android",
+   "new_app": false,
+   "upi": true,
+   "n": 323,
+   "fail": 0.01238390092879257
+  },
+  {
+   "platform": "web",
+   "new_app": false,
+   "upi": true,
+   "n": 184,
+   "fail": 0.010869565217391304
+  },
+  {
+   "platform": "android",
+   "new_app": false,
+   "upi": false,
+   "n": 148,
+   "fail": 0.006756756756756757
+  },
+  {
+   "platform": "web",
+   "new_app": false,
+   "upi": false,
+   "n": 72,
+   "fail": 0.0
+  }
+ ],
+ "cause": {
+  "attempts": 1200,
+  "failed": 611,
+  "fail_rate": 0.5091666666666667,
+  "baseline_rate": 0.01431736833134481,
+  "excess_orders": 593.8191580023862,
+  "lost_gmv": 343092.3794669337,
+  "first": "2026-08-24",
+  "last": "2026-08-30"
+ },
+ "rain": [
+  {
+   "city": "Kolkata",
+   "week_no": 21,
+   "rain": 240.69999999999996
+  },
+  {
+   "city": "Delhi",
+   "week_no": 21,
+   "rain": 88.60000000000001
+  },
+  {
+   "city": "Pune",
+   "week_no": 21,
+   "rain": 81.4
+  },
+  {
+   "city": "Mumbai",
+   "week_no": 21,
+   "rain": 60.8
+  },
+  {
+   "city": "Jaipur",
+   "week_no": 21,
+   "rain": 48.4
+  },
+  {
+   "city": "Hyderabad",
+   "week_no": 21,
+   "rain": 39.400000000000006
+  },
+  {
+   "city": "Bengaluru",
+   "week_no": 21,
+   "rain": 38.3
+  },
+  {
+   "city": "Chennai",
+   "week_no": 21,
+   "rain": 33.4
+  },
+  {
+   "city": "Ahmedabad",
+   "week_no": 21,
+   "rain": 24.3
+  }
+ ],
+ "forecast": [
+  {
+   "week": 27,
+   "forecast": 17413522.032679744,
+   "lo80": 17097710.663619254,
+   "hi80": 17664429.926030483
+  },
+  {
+   "week": 28,
+   "forecast": 17443678.989336092,
+   "lo80": 17123587.593152232,
+   "hi80": 17753159.704822887
+  },
+  {
+   "week": 29,
+   "forecast": 17473835.94599244,
+   "lo80": 17129790.30818906,
+   "hi80": 17774262.231143042
+  },
+  {
+   "week": 30,
+   "forecast": 17503992.902648788,
+   "lo80": 17161853.308093846,
+   "hi80": 17832839.4894853
+  }
+ ],
+ "anomalies": [
+  {
+   "city": "Chennai",
+   "week_no": 19,
+   "gmv": 2182338.0,
+   "expected": 1967296.0,
+   "z": 5.41,
+   "anomaly": true
+  },
+  {
+   "city": "Hyderabad",
+   "week_no": 24,
+   "gmv": 1942866.0,
+   "expected": 1754434.5,
+   "z": 5.31,
+   "anomaly": true
+  },
+  {
+   "city": "Kolkata",
+   "week_no": 21,
+   "gmv": 1498844.0,
+   "expected": 1838659.0,
+   "z": -9.14,
+   "anomaly": true
+  },
+  {
+   "city": "Pune",
+   "week_no": 21,
+   "gmv": 2134812.0,
+   "expected": 1968556.0,
+   "z": 4.18,
+   "anomaly": true
+  }
+ ]
+}

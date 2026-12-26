@@ -1,0 +1,4 @@
+data/tomato.duckdb
+raw/
+__pycache__/
+.env

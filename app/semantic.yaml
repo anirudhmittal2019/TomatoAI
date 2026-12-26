@@ -1,0 +1,27 @@
+# Semantic layer. Every metric is an aggregate over v_daily (restaurant x day).
+table: v_daily
+dimensions: {city: city, cuisine: cuisine, week: week_no, restaurant: name}
+city_aliases: {bangalore: Bengaluru, bombay: Mumbai, calcutta: Kolkata, new delhi: Delhi}
+metrics:
+  gmv: {label: GMV (INR), synonyms: [gmv, revenue], sql: "sum(gmv)", definition: items value of delivered orders}
+  spend: {label: Ad spend (INR), synonyms: [ad spend, spend, spent], sql: "sum(spend)", definition: click cost paid}
+  clicks: {label: Clicks, synonyms: [clicks], sql: "sum(clicks)"}
+  impressions: {label: Impressions, synonyms: [impressions], sql: "sum(impressions)", definition: served not viewable}
+  ctr: {label: CTR, synonyms: [ctr, click through, click-through], sql: "sum(clicks)/sum(impressions)"}
+  conversion_rate: {label: Conversion rate, synonyms: [conversion, converts], sql: "sum(attributed_orders)/sum(clicks)", definition: attributed orders per click}
+  roas: {label: Attributed ROAS, synonyms: [roas, return on ad spend], sql: "sum(attributed_gmv)/sum(spend)", definition: 24h last-click delivered GMV over spend. NOT incremental.}
+  aov: {label: AOV (INR), synonyms: [aov, average order value], sql: "sum(gmv)/sum(orders)"}
+  orders: {label: Delivered orders, synonyms: [orders], sql: "sum(orders)"}
+  cancel_rate: {label: Cancelled share, synonyms: [cancel], sql: "sum(cancelled)/sum(attempts)"}
+  payment_fail_rate: {label: Payment failure share, synonyms: [payment fail, failed at payment, payment failure], sql: "sum(payment_failed)/sum(attempts)"}
+verified:   # hand-checked queries for questions the metric compiler cannot express
+  - {all: [restaurant, boost, "how many|number"], sql: "select count(distinct restaurant_id) from dim_campaign"}
+  - {all: [click, "led to|lead to|share of boost clicks"], sql: "select count(*)/(select count(*) from fct_clicks) from fct_attribution"}
+  - {all: [average order value, boost], sql: "select case when v.restaurant_id is null then 'no boost' else 'boost' end grp, avg(o.items_value_inr) aov from fct_orders o join dim_city c using(city) left join (select distinct restaurant_id from dim_campaign) v on v.restaurant_id=o.restaurant_id where o.status='delivered' and o.date>=c.launch_date group by 1 order by 1", value: none}
+  - {all: [lowest gmv, kolkata], sql: "with w as (select week_no, sum(items_value_inr) g from fct_orders where city='Kolkata' and status='delivered' group by 1), x as (select *, g/lag(g) over(order by week_no)-1 chg from w) select week_no, g, chg from x order by g limit 1"}
+  - {all: [cancel, payment], sql: "select avg((status='cancelled')::int) cancelled, avg((status='payment_failed')::int) payment_failed from fct_orders", value: none}
+  - {all: [restaurant, most, "spend|spent"], sql: "select name, sum(spend) s from v_daily group by restaurant_id,name order by s desc nulls last limit 1"}
+  - {all: [top 10, spend], sql: "with s as (select restaurant_id, sum(cost_inr) s, row_number() over(order by sum(cost_inr) desc) n, count(*) over() t from fct_clicks group by 1) select sum(s) filter(n<=ceil(t*0.1))/sum(s) from s"}
+  - {all: [week 21, week 20, gmv], unless: [kolkata, bengaluru, mumbai, delhi, pune, chennai, hyderabad, jaipur, ahmedabad], sql: "select sum(gmv) filter(week_no=21)/sum(gmv) filter(week_no=20)-1 from v_daily"}
+  - {all: [distinct customers, click], sql: "select count(distinct o.customer_id) from fct_attribution a join fct_orders o using(order_id)"}
+  - {all: [incremental, "roas|return"], sql: "select value, lo, hi from incrementality where measure like 'Incremental%'"}

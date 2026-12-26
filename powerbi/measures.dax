@@ -1,0 +1,7 @@
+GMV = SUM(mart_daily[gmv])
+Ad spend = SUM(mart_daily[spend])
+CTR = DIVIDE(SUM(mart_daily[clicks]),SUM(mart_daily[impressions]))
+Conversion rate = DIVIDE(SUM(mart_daily[attributed_orders]),SUM(mart_daily[clicks]))
+Attributed ROAS = DIVIDE(SUM(mart_daily[attributed_gmv]),[Ad spend])
+Incremental ROAS = CALCULATE(MAX(incrementality[value]),incrementality[measure]="Incremental (DiD)")
+AOV = DIVIDE([GMV],SUM(mart_daily[orders]))

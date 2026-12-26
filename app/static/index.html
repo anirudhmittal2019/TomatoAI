@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tomato Boost</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<style>body{font:14px system-ui,sans-serif;margin:0 auto;max-width:1000px;padding:16px;background:#fff;color:#222}button,input,select{font:inherit;padding:7px 10px}.k{display:inline-block;border:1px solid #ddd;border-radius:8px;padding:10px 14px;margin:4px}.k b{display:block;font-size:22px}section{display:none}section.on{display:block}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #eee;padding:4px;text-align:right}pre{background:#f5f5f5;padding:8px;white-space:pre-wrap}</style></head><body>
+<h2>Tomato Boost</h2><nav><button onclick="tab('team')">Ads team</button> <button onclick="tab('rest')">Restaurant view</button> <button onclick="tab('ai')">AI analyst</button></nav>
+<section id="team" class="on"><div id="kpi"></div><p id="cause"></p><h3>Weekly GMV by city</h3><select id="city"></select><canvas id="c1" height="90"></canvas><h3>Event study (INR per restaurant-week, launch after week 8)</h3><canvas id="c2" height="90"></canvas><h3>Where Boost works (segments, incremental ROAS)</h3><table id="seg"></table>
+<h3>Budget optimiser</h3><p>Monthly budget ₹<input id="bud" type="number" value="100000"> split by budget tier in proportion to the lower of each tier’s estimate and the average; exploratory, not causal proof.</p><div id="opt"></div><h3>All-India GMV forecast (80% interval)</h3><div id="fc"></div></section>
+<section id="rest"><select id="rs"></select><div id="rk"></div><canvas id="c3" height="100"></canvas><p>“Orders after a click” includes orders you may have received anyway. Across Boost restaurants, only a small part was extra.</p></section>
+<section id="ai"><input id="q" style="width:70%" placeholder="What is the overall CTR of Boost?"> <button onclick="go()">Ask</button><p id="a"></p><canvas id="c4" height="90"></canvas><pre id="sql"></pre></section>
+<script>
+const $=i=>document.getElementById(i),n=(x,d=0)=>Number(x).toLocaleString('en-IN',{maximumFractionDigits:d}),ch={};
+function tab(t){document.querySelectorAll('section').forEach(s=>s.className=s.id==t?'on':'')}
+function draw(id,type,labels,sets){ch[id]?.destroy();ch[id]=new Chart($(id),{type,data:{labels,datasets:sets}})}
+const card=(l,v)=>`<div class="k">${l}<b>${v}</b></div>`;
+fetch('/api/dashboard').then(r=>r.json()).then(d=>{const m=d.main,k=d.kpi;
+$('kpi').innerHTML=card('GMV','₹'+n(k[0]/1e7,1)+' Cr')+card('Ad spend','₹'+n(k[1]/1e5,1)+' L')+card('CTR',n(k[2]*100,2)+'%')+card('Attributed ROAS',n(k[3],2)+'x')+card('Incremental ROAS',n(m.iroas,2)+'x')+card('95% CI',n(m.lo,2)+' to '+n(m.hi,2));
+$('cause').textContent=`Alert: Kolkata week 21. Android 7.4 UPI failure ${n(d.cause.fail_rate*100)}% vs ${n(d.cause.baseline_rate*100,1)}% normal; about ₹${n(d.cause.lost_gmv/1e5,1)} L lost.`;
+const cs=[...new Set(d.week.map(x=>x.city))];$('city').innerHTML=cs.map(c=>`<option ${c=='Kolkata'?'selected':''}>${c}</option>`).join('');
+const w=()=>{const r=d.week.filter(x=>x.city==$('city').value);draw('c1','line',r.map(x=>x.week_no),[{label:'GMV',data:r.map(x=>x.gmv),pointRadius:r.map(x=>x.anomaly?7:2)},{label:'Expected',data:r.map(x=>x.expected),pointRadius:0}])};$('city').onchange=w;w();
+draw('c2','line',d.event.map(x=>x.week),[{label:'effect',data:d.event.map(x=>x.effect)},{label:'low',data:d.event.map(x=>x.effect-x.ci),pointRadius:0},{label:'high',data:d.event.map(x=>x.effect+x.ci),pointRadius:0}]);
+$('seg').innerHTML='<tr><th>Dimension</th><th>Segment</th><th>Sales ROAS</th><th>Incremental</th><th>95% CI</th></tr>'+d.seg.map(s=>`<tr><td>${s.dimension}</td><td>${s.segment}</td><td>${n(s.naive,2)}</td><td>${n(s.iroas,2)}</td><td>${n(s.lo,2)} to ${n(s.hi,2)}</td></tr>`).join('');
+const t=d.seg.filter(s=>s.dimension=='budget'),o=()=>{const wt=t.map(s=>Math.max(0,Math.min(s.iroas,m.iroas))),S=wt.reduce((a,b)=>a+b,0);$('opt').innerHTML=t.map((s,i)=>card(s.segment,'₹'+n($('bud').value*wt[i]/S))).join('')};$('bud').oninput=o;o();
+$('fc').innerHTML=d.forecast.map(f=>card('Week '+f.week,'₹'+n(f.forecast/1e7,2)+' Cr')+`<small>${n(f.lo80/1e7,2)} to ${n(f.hi80/1e7,2)}</small>`).join('');
+$('rs').innerHTML=d.restaurants.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('');$('rs').onchange=rv;rv()});
+function rv(){fetch('/api/restaurant/'+$('rs').value).then(r=>r.json()).then(d=>{const s=k=>d.reduce((a,x)=>a+(x[k]||0),0);$('rk').innerHTML=card('Spend','₹'+n(s('spend')))+card('Clicks',n(s('clicks')))+card('Orders after a click',n(s('attributed_orders')))+card('Their value','₹'+n(s('attributed_gmv')));draw('c3','bar',d.map(x=>x.week_no),['spend','attributed_gmv'].map(k=>({label:k,data:d.map(x=>x[k]||0)})))})}
+async function go(){const r=await(await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:$('q').value})})).json();$('a').textContent=r.answer;$('sql').textContent=r.sql;draw('c4','bar',r.chart.map(x=>x.label),[{label:'result',data:r.chart.map(x=>x.value)}])}
+</script></body></html>
